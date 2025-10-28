@@ -1,5 +1,7 @@
 # Flutter + Rust FFI Demo
 
+FFI = Foreign Function Interface
+
 This project demonstrates how to call Rust functions from Flutter using FFI.
 
 We implement two simple functions in Rust:
