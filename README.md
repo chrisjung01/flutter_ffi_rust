@@ -153,3 +153,16 @@ You should see:
 
 - Strings returned from Rust should ideally be freed from Dart via another Rust function.
 - iOS/macOS require different build steps (static lib / xcframework).
+
+## What else you need to know? 
+
+because we return just a pointer to the string, Rust will not handle the cleanup. Therefore you need to hande a free function like:
+
+```rust
+#[no_mangle]
+pub extern "C" fn free_string(ptr: *mut std::os::raw::c_char) {
+    if ptr.is_null() { return; }
+    unsafe { let _ = std::ffi::CString::from_raw(ptr); }
+}
+```
+This will clean up the native resources and you have no memory leaks. 
